@@ -65,6 +65,14 @@ services:
     command: >
       sh -c "sleep 10 &&
              exec python start_auto_worker.py"
+    # 2026-12-05：停用 image-level healthcheck
+    # 原因：Dockerfile 定義 HEALTHCHECK curl http://localhost:8502/_stcore/health，
+    # 但 auto-worker 係背景 batch worker，唔係 HTTP/Streamlit service，
+    # 根本冇 listen 8502，令 container 永久 unhealthy（FailingStreak 14萬+）。
+    # worker 本身運作正常，功能 log 顯示連線通過，所以係 healthcheck 唔適用，
+    # 唔係 worker 死。Streamlit 嗰邊 (streamlit-app) 嘅 healthcheck 保持不變。
+    healthcheck:
+      disable: true
     depends_on:
       - streamlit-app
 
