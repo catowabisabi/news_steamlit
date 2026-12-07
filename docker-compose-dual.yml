@@ -41,6 +41,11 @@ services:
              --server.headless=true
              --server.fileWatcherType=none
              --browser.gatherUsageStats=false"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   # 自動化Worker背景服務
   auto-worker:
@@ -75,6 +80,11 @@ services:
       disable: true
     depends_on:
       - streamlit-app
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 networks:
   stock-analyzer-network:
